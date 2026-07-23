@@ -23,15 +23,13 @@ public class ConsoleFileTransformController {
         System.out.println("===== ПРЕОБРАЗОВАНИЕ UTF-8 ФАЙЛА =====");
 
         Path inputPath = readInputPath();
-        Integer key = readInputKey();// запрос на введение ключа отдельным методом
+        Integer key = readInputKey();
         Path outputPath = readyOutputPath(inputPath);
-        if (cript) {// если ключ шифр - такоето
+        if (cript) {
             service.transform(inputPath, outputPath, key);
         } else {
             service.transform(inputPath, outputPath, -key);
         }
-        // если ключ дешифр - такоето
-
 
         System.out.println("Готово!");
         System.out.println("Результат записан в файл: " + outputPath.toAbsolutePath());
