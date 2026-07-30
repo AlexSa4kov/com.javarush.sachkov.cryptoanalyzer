@@ -1,7 +1,8 @@
 package main.java.io;
 
+import java.io.BufferedReader;
 import java.nio.file.Path;
 
 public interface TextReader {
-    String read(Path path);
+    BufferedReader read(Path path);
 }

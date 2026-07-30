@@ -62,7 +62,7 @@ public class ConsoleFileTransformController {
         String input = scanner.nextLine().trim();
 
         if (input.isBlank()) {
-            throw new UserInputException("Путь к  файлу не может быть пустым");
+            throw new UserInputException("Ключ не может быть пустым");
         }
 
         int key = Integer.valueOf(input);
