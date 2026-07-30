@@ -1,5 +1,10 @@
 package main.java.service;
 
+import main.java.exception.FileProcessingException;
+
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -10,15 +15,27 @@ public class CaesarCipherTransformer implements TextTransformer {
             'ф', 'х', 'ц', 'ч', 'ш', 'щ', 'ъ', 'ы', 'ь', 'э', 'ю', 'я', '.', ',', '«', '»',
             ':', '!', '?', ' '));
 
+    private static final int BUFFER_SIZE = 8192;
+
     @Override
-    public String transform(String input, int key) {
-        StringBuilder builder = new StringBuilder(input.length());
-        for(char ch : input.toCharArray()) {
-            builder.append(shift(ch, key));
+    public void transform(BufferedReader reader, BufferedWriter writer, int key) throws IOException {
+        char[] buffer = new char[BUFFER_SIZE];
+        int charsRead;
+
+        // Читаем порциями по 8KB за раз
+        while ((charsRead = reader.read(buffer, 0, BUFFER_SIZE)) != -1) {
+
+            // Трансформируем только прочитанные символы
+            for (int i = 0; i < charsRead; i++) {
+                buffer[i] = shift(buffer[i], key);
+            }
+
+            // Записываем порцию в выходной файл
+            writer.write(buffer, 0, charsRead);
         }
 
-        return builder.toString();
-
+        // Сбрасываем остатки из буфера записи
+        writer.flush();
     }
 
     private char shift(char ch, int key) {

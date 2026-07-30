@@ -1,8 +1,8 @@
 package main.java;
 
 
-import main.java.io.FileTextReader;
-import main.java.io.FileTextWriter;
+import main.java.io.FileBufferedReader;
+import main.java.io.FileBufferedWriter;
 import main.java.io.TextReader;
 import main.java.io.TextWriter;
 import main.java.service.CaesarCipherTransformer;
@@ -18,8 +18,8 @@ public class Main {
 
     public static void main(String[] args) {
 
-        TextReader reader = new FileTextReader();
-        TextWriter writer = new FileTextWriter();
+        TextReader reader = new FileBufferedReader();
+        TextWriter writer = new FileBufferedWriter();
         TextTransformer transformer = new CaesarCipherTransformer();
 
         FileTransformService service = new FileTransformService(

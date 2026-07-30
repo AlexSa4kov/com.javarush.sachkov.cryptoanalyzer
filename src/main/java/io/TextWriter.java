@@ -1,8 +1,9 @@
 package main.java.io;
 
+import java.io.BufferedWriter;
 import java.nio.file.Path;
 
 public interface TextWriter {
-    void write(Path path, String text);
+    BufferedWriter write(Path path);
 }
 

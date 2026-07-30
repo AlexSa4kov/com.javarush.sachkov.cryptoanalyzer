@@ -1,5 +1,9 @@
 package main.java.service;
 
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+
 public interface TextTransformer {
-    String transform(String input, int key);
+    void transform(BufferedReader reader, BufferedWriter writer, int key) throws IOException;
 }
