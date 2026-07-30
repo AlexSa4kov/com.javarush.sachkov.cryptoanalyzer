@@ -28,7 +28,7 @@ public class ConsoleApplication {
             try {
                 switch (command) {
                     case "1":
-                        cript = true;//маркер - шифр
+                        cript = true;
                         fileController.run(cript);
                         break;
                     case "2":

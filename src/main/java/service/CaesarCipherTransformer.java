@@ -2,7 +2,7 @@ package main.java.service;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
+
 
 public class CaesarCipherTransformer implements TextTransformer {
     private static final ArrayList<Character> ALPHABET = new ArrayList<>(List.of('а', 'б',
@@ -12,13 +12,13 @@ public class CaesarCipherTransformer implements TextTransformer {
 
     @Override
     public String transform(String input, int key) {
-       String result = input.chars()
-               .mapToObj(ch -> (char) ch)
-               .map(ch->shift(ch, key))
-               .map(String::valueOf)
-               .collect(Collectors.joining());
+        StringBuilder builder = new StringBuilder(input.length());
+        for(char ch : input.toCharArray()) {
+            builder.append(shift(ch, key));
+        }
 
-        return result;
+        return builder.toString();
+
     }
 
     private char shift(char ch, int key) {
